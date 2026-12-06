@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les Ateliers sur Scène (Les AS) - Musicalia</title>
+  <style>
+    /* --- Variables et Reset --- */
+    :root {
+      --primary: #d94e34;       /* Couleur chaude typée scène/musique */
+      --primary-dark: #b53b24;
+      --secondary: #1e293b;     /* Bleu nuit / ardoise */
+      --bg-light: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #334155;
+      --text-muted: #64748b;
+      --radius: 12px;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-light);
+    }
+
+    img, video {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* --- Conteneurs et Sections --- */
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 60px 0;
+    }
+
+    section:nth-child(even) {
+      background-color: #ffffff;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--secondary);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* --- En-tête (Hero) --- */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      padding: 60px 0;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(217, 78, 52, 0.2);
+      color: #ff8a73;
+      border: 1px solid rgba(217, 78, 52, 0.4);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .hero-image {
+      flex: 1;
+    }
+
+    .hero-image img {
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      margin: 0 auto;
+    }
+
+    /* --- Boutons --- */
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* --- Grilles de cartes (Auto-adaptatives) --- */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card h3 {
+      color: var(--secondary);
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #e2e8f0;
+      color: var(--secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      list-style: none;
+      margin-top: 12px;
+    }
+
+    .card ul li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    .card ul li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    /* --- Encadré matériel à apporter --- */
+    .callout {
+      background-color: #fff7ed;
+      border-left: 4px solid var(--primary);
+      padding: 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 20px;
+      font-size: 0.95rem;
+    }
+
+    /* --- Galerie Média --- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .media-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background-color: #e2e8f0;
+    }
+
+    .media-item img,
+    .media-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .media-placeholder {
+      background-color: #e2e8f0;
+      color: var(--text-muted);
+      border-radius: var(--radius);
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      font-weight: 500;
+      border: 2px dashed #cbd5e1;
+    }
+
+    /* --- Footer / CTA Final --- */
+    .cta-footer {
+      background-color: var(--secondary);
+      color: #ffffff;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .cta-footer h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-footer p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: #cbd5e1;
+    }
+
+    .contact-info {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    .contact-info a {
+      color: #ff8a73;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* --- Règles spécifiques Smartphones --- */
+    @media (max-width: 768px) {
+      section, .hero {
+        padding: 40px 0;
+      }
+
+      .hero-grid {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="badge">Scène ouverte • Écoles de musique</span>
+        <h1>Les Ateliers sur Scène (Les AS)</h1>
+        <p>Débutants ou confirmés, venez partager votre passion en public dans une atmosphère conviviale et bienveillante. <strong>Aucun niveau requis</strong> : l'essentiel, c'est le plaisir de jouer !</p>
+        <div class="hero-buttons">
+          <a href="#inscription" class="btn btn-primary">Je m'inscris / J'inscris mon groupe</a>
+          <a href="#concept" class="btn btn-outline">Découvrir le concept</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Remplace le chemin ci-dessous par le nom exact de ton fichier image -->
+        <img src="illustration-recadree-v3.png" alt="Illustration Les Ateliers sur Scène - Groupe des 4 As en concert">
+      </div>
+    </div>
+  </header>
+
+  <!-- CONCEPT & AVANTAGES -->
+  <section id="concept">
+    <div class="container">
+      <div class="section-header">
+        <h2>Osez la scène, tout simplement !</h2>
+        <p>Porté par des élèves de <strong>Musicalia (Dardilly – La Tour-de-Salvagny)</strong>, <em>Les Ateliers sur Scène</em> est un événement ouvert à tous les élèves inscrits dans une école de musique du secteur. Pas besoin d'être un virtuose : c'est l'occasion idéale de vivre l'excitation d'une prestation en direct.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <span class="card-icon">🎤</span>
+          <h3>Gagner en confiance</h3>
+          <p>La scène est le meilleur moyen de surmonter le trac et d'acquérir de l'expérience à votre rythme.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🤝</span>
+          <h3>Échanger</h3>
+          <p>Rencontrez d'autres musiciens d'horizons divers et partagez votre passion de la musique.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>Vibrer en live</h3>
+          <p>Ressentez l'adrénaline unique et la magie d'une prestation devant un public bienveillant.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌟</span>
+          <h3>Gagner en visibilité</h3>
+          <p>Une belle opportunité de présenter votre projet musical et d'élargir votre public.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT PARTICIPER -->
+  <section id="participer">
+    <div class="container">
+      <div class="section-header">
+        <h2>Comment participer en tant que musicien ?</h2>
+        <p>Que vous jouiez en formation complète ou en petit comité, une place vous attend sur scène.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="tag">Format Groupe</span>
+          <h3>Ateliers & Groupes constitués</h3>
+          <ul>
+            <li><strong>Pour qui ?</strong> Ateliers de musique amplifiée, ateliers jazz, petits groupes vocaux, groupes…</li>
+            <li><strong>Durée sur scène :</strong> 20 à 30 minutes de prestation.</li>
+            <li><strong>Organisation :</strong> 4 à 5 ateliers accueillis par session.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <span class="tag">Format Intermède</span>
+          <h3>Solo, Duo ou Trio</h3>
+          <ul>
+            <li><strong>Pour qui ?</strong> Musiciens sans groupe souhaitant jouer en petite formation.</li>
+            <li><strong>Durée sur scène :</strong> 2 à 3 morceaux (environ 10 minutes).</li>
+            <li><strong>Organisation :</strong> Passage lors des changements de plateau entre les groupes.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS PRATIQUES & FICHE TECHNIQUE -->
+  <section id="infos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Infos pratiques & Fiche technique</h2>
+        <p>Tout ce qu'il faut savoir pour préparer votre venue en toute sérénité.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📅 Le déroulement des sessions</h3>
+          <ul>
+            <li><strong>Quand ?</strong> 4 samedis après-midi par an : <strong>fin septembre, fin novembre, mi-mars et fin mai</strong>. <em>(Les dates exactes sont indiquées dans le formulaire d'inscription).</em></li>
+            <li><strong>Horaires :</strong> Le 1<sup>er</sup> atelier joue à <strong>16h00</strong> et le dernier vers <strong>19h30</strong>.</li>
+            <li><strong>Où ?</strong> À l'école Musicalia ou au Centre de loisirs de Dardilly.</li>
+            <li><strong>Moment convivial :</strong> Un entracte d'une demi-heure permet d'échanger autour d'une collation partagée apportée par les participants.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>🎸 Matériel mis à disposition</h3>
+          <p>Nous installons le backline complet sur place :</p>
+          <ul>
+            <li>Micros avec pieds (et sonorisation)</li>
+            <li>3 amplis guitare électrique</li>
+            <li>1 ampli guitare acoustique</li>
+            <li>1 ampli basse</li>
+            <li>1 piano électrique 88 touches</li>
+            <li>1 batterie complète</li>
+          </ul>
+          <div class="callout">
+            <strong>🎒 Ce qu'il faut apporter :</strong> Vos instruments personnels (guitares, basses, cuivres…), vos câbles jack, baguettes, médiators, partitions et une petite collation à partager !
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE MÉDIA -->
+  <section id="galerie">
+    <div class="container">
+      <div class="section-header">
+        <h2>Retour en images sur les éditions précédentes</h2>
+        <p>Un aperçu de l'ambiance chaleureuse des Ateliers sur Scène.</p>
+      </div>
+
+      <div class="gallery-grid">
+	<li>
+
+        <!-- =========================================================================
+             EMPLACEMENT PHOTO 1 :
+             Pour afficher ta photo, supprime la ligne <div class="media-placeholder">...</div>
+             et décommente le bloc ci-dessous en mettant ton chemin :
+        ========================================================================== -->
+       Noisy Mary 
+        <div class="media-item">
+          <img src="Noisy 2.png" alt="Noisy Mary, Ecully">
+        </div>
+	Ecully
+	</li>
+
+	<li>
+        <!-- =========================================================================
+             EMPLACEMENT PHOTO 2 :
+             Remplace la div placeholder par le bloc commenté avec le chemin de ta photo :
+        ========================================================================== -->
+        Comme un Lundi
+        <div class="media-item">
+          <img src="CUL_2.png" alt="Comme un Lundi, La Tour de Salvagny">
+        </div>
+	La Tour de Salvagny
+	</li>
+
+        <!-- =========================================================================
+             EMPLACEMENT PHOTO 3 :
+             Remplace la div placeholder par le bloc commenté avec le chemin de ta photo :
+        ========================================================================== -->
+        <div class="media-placeholder">[ Photo 3 : Ambiance public / entracte ]</div>
+        <!--
+        <div class="media-item">
+          <img src="images/photo-ambiance-public.jpg" alt="Ambiance conviviale pendant l'entracte">
+        </div>
+        -->
+
+        <!-- =========================================================================
+             EMPLACEMENT VIDÉO :
+             Remplace la div placeholder par le bloc commenté avec le chemin de ta vidéo :
+        ========================================================================== -->
+        <div class="media-placeholder">[ Vidéo : Extrait live d'une session ]</div>
+        <!--
+        <div class="media-item">
+          <video controls preload="metadata" poster="images/apercu-video.jpg">
+            <source src="videos/extrait-live.mp4" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- APPEL À L'ACTION FINAL & CONTACT -->
+  <footer id="inscription" class="cta-footer">
+    <div class="container">
+      <h2>Pas encore prêt à monter sur scène ? Venez applaudir !</h2>
+      <p>Les spectateurs sont les bienvenus ! Familles, amis, élèves ou curieux : venez soutenir les artistes, découvrir de nouveaux talents et partager un moment musical convivial.</p>
+      
+      <!-- Remplace # par l'URL complète de ton formulaire Google Forms / HelloAsso / etc. -->
+      <a href="#formulaire-inscription" class="btn btn-primary">Remplir la fiche de demande de participation</a>
+
+      <div class="contact-info">
+        <p>Une question sur l'organisation ou le matériel ? Contactez-nous : <a href="mailto:atelierssurscene@gmail.com">atelierssurscene@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
